@@ -3,7 +3,7 @@
 一只住在 macOS 菜单栏上的**卡通金渐层**桌面宠物。陪你上班，每小时提醒你喝水，
 到点催你下班打卡，待办事项它帮你记着、到点喊你 —— 数据全在本地，下载即用。
 
-- 项目介绍页（在线版）：<https://midodo.tech/test/>
+- 项目介绍页（在线版）：<https://midodo.tech/play/haohao/>
 - 下载 macOS 版（Apple Silicon）：<https://midodo.tech/downloads/DaFeiMao-HaoHao-1.1.0-AppleSilicon.dmg>
   （也可在本仓库 [Releases](../../releases) 页下载）
 
