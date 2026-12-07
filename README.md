@@ -37,4 +37,4 @@ site/            项目介绍页（纯静态 HTML/CSS/JS，部署于 midodo.tech
 
 - 项目自带测试套件 40/40 通过；渲染进程 0 报错；提醒链路实机验证通过。
 - 安装包 SHA256（v1.1.0 arm64 DMG）：
-  `e5ef191d7c58521c6354ebc337448418f70b925245f688bf50e85f67e3d9a9e6`
+  `dc5c4cac78c951554dd5e159e01793f564da4f0ab60e0f2df9a7539a472f7f06`
