@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex, nofollow">
 <title>大肥猫好好 · 我的 macOS 桌面宠物</title>
 <meta name="description" content="大肥猫好好：一只住在 macOS 菜单栏上的卡通金渐层。会陪你上班、每小时提醒你喝水、催你下班打卡，待办到点它会喊你。数据全本地，下载即用。">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐱</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M25 14 L42 32 Q50 28 58 32 L75 14 Q81 34 74 49 A30 30 0 1 1 26 49 Q19 34 25 14 Z' fill='%237aa800'/></svg>">
 <style>
 :root{
   --bg:#fafaf7; --ink:#33322d; --muted:#8a8878;
@@ -73,24 +73,23 @@ h2{font-size:30px; margin:0 0 10px; letter-spacing:.5px}
   font-size:13px; color:#6a6858; background:#fff;
   border:1px solid var(--line); padding:5px 13px; border-radius:999px;
 }
-.ctarow{display:flex; flex-wrap:wrap; gap:14px; align-items:center}
-.dl-btn{
-  display:inline-flex; align-items:center; gap:10px;
-  background:var(--green); color:#fff; text-decoration:none;
-  font-weight:800; font-size:16.5px;
-  padding:14px 30px; border-radius:14px;
-  box-shadow:0 8px 22px rgba(122,168,0,.32);
-  transition:transform .15s ease, box-shadow .15s ease;
+.ctarow{display:flex; flex-wrap:wrap; gap:14px; align-items:stretch}
+.cta-btn{
+  display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  min-height:78px; padding:14px 32px; border-radius:16px;
+  font-weight:800; font-size:17px; line-height:1.35;
+  transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;
 }
+.cta-btn .sub{font-size:12.5px; font-weight:500}
+.dl-btn{ background:var(--green); color:#fff; text-decoration:none; box-shadow:0 8px 22px rgba(122,168,0,.32); }
+.dl-btn .sub{opacity:.85}
 .dl-btn:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(122,168,0,.4); background:var(--green-dark)}
-.dl-btn .sub{display:block; font-size:12px; font-weight:500; opacity:.85}
 .ghost-btn{
-  display:inline-flex; align-items:center; gap:8px;
   background:#fff; color:var(--ink); border:1.5px solid var(--line);
-  font-weight:700; font-size:15px; padding:13px 24px; border-radius:14px;
-  cursor:pointer; transition:border-color .15s ease;
+  cursor:pointer; font-family:inherit;
 }
-.ghost-btn:hover{border-color:var(--gold)}
+.ghost-btn .sub{color:var(--muted)}
+.ghost-btn:hover{border-color:var(--green); color:var(--green-dark); box-shadow:0 8px 22px rgba(122,168,0,.14); transform:translateY(-2px)}
 .dl-meta{font-size:13.5px; color:var(--muted); margin-top:14px}
 
 /* 舞台 */
@@ -261,7 +260,7 @@ footer a{color:var(--green-dark)}
 <body>
 
 <header class="topbar">
-  <a class="logo" href="#top"><span class="paw">🐾</span>大肥猫好好</a>
+  <a class="logo" href="#top">大肥猫好好</a>
   <nav>
     <a href="#profile">档案</a>
     <a href="#features">功能</a>
@@ -280,17 +279,21 @@ footer a{color:var(--green-dark)}
       <p class="tagline">一只<b>圆脸绿眼的卡通金渐层</b>：陪你上班，每小时提醒你喝水，
         到点催你<b>下班打卡</b>，待办事项它帮你记着、到点喊你。数据全在本地，下载即用。</p>
       <div class="chiprow">
-        <span class="chip">🍎 macOS 12+ · Apple Silicon</span>
+        <span class="chip">macOS 12+ · Apple Silicon</span>
         <span class="chip">Electron 44</span>
         <span class="chip">6 种语言</span>
         <span class="chip">数据全本地 · 不联网</span>
         <span class="chip">40/40 测试通过</span>
       </div>
       <div class="ctarow">
-        <a class="dl-btn" href="/downloads/DaFeiMao-HaoHao-1.1.0-mac-arm64.dmg" download>
-          ⬇️ <span>下载 macOS 版<span class="sub">v1.1.0 · Apple Silicon (arm64)</span></span>
+        <a class="cta-btn dl-btn" href="/downloads/DaFeiMao-HaoHao-1.1.0-mac-arm64.dmg" download>
+          <span>下载 macOS 版</span>
+          <span class="sub">v1.1.0 · Apple Silicon (arm64)</span>
         </a>
-        <button class="ghost-btn" id="petMe" type="button">🐾 撸撸好好</button>
+        <button class="cta-btn ghost-btn" id="petMe" type="button">
+          <span>撸撸好好</span>
+          <span class="sub">和它打个招呼</span>
+        </button>
       </div>
       <p class="dl-meta">免费 · 安装包由本站直发 · SHA256 校验值见页尾下载区</p>
     </div>
@@ -301,7 +304,7 @@ footer a{color:var(--green-dark)}
            role="img" aria-label="卡通金渐层好好" title="点我一下"></div>
       <div class="shadow"></div>
       <div class="bubble hidden" id="catBubble"></div>
-      <p class="hint">👆 点一下好好，它会跟你打招呼</p>
+      <p class="hint">点一下好好，它会跟你打招呼</p>
     </div>
   </div>
 
@@ -319,7 +322,7 @@ footer a{color:var(--green-dark)}
       <div>
         <dl class="tr-list">
           <div><dt>品种特征</dt><dd>金渐层英短 · 圆脸绿眼 · 粉鼻子 · 体态敦实 · 尾尖较深</dd></div>
-          <div><dt>性格</dt><dd>安静 / 沉稳 / 活泼 三档可调，影响它多久闹一次动作</dd></div>
+          <div><dt>性格</dt><dd>安静 / 沉稳 / 活泼三档可调，影响它多久闹一次动作</dd></div>
           <div><dt>绝活</dt><dd>16 方向视线追踪 —— 鼠标移到哪，眼睛跟到哪</dd></div>
           <div><dt>爱好</dt><dd>每小时提醒你喝水 · 盯着时钟等你下班 · 替你记待办</dd></div>
           <div><dt>会说的话</dt><dd>简体中文 / 繁體中文 / English / 日本語 / Español / Français</dd></div>
@@ -344,7 +347,7 @@ footer a{color:var(--green-dark)}
     <div class="feat-grid">
 
       <div class="feat">
-        <h3><span class="ico">🚶</span>桌面陪伴</h3>
+        <h3>桌面陪伴</h3>
         <div class="media">
           <div class="sprite" style="--w:128px; --n:8; --d:960ms; background-image:url('assets/walk.png')" role="img" aria-label="好好原地小跑"></div>
           <div class="ground"></div>
@@ -355,7 +358,7 @@ footer a{color:var(--green-dark)}
       </div>
 
       <div class="feat">
-        <h3><span class="ico">👀</span>视线追踪</h3>
+        <h3>视线追踪</h3>
         <div class="media">
           <div class="sprite" style="--w:128px; --n:6; --d:1030ms; background-image:url('assets/look.png')" role="img" aria-label="好好左顾右盼"></div>
           <div class="ground"></div>
@@ -366,9 +369,9 @@ footer a{color:var(--green-dark)}
       </div>
 
       <div class="feat">
-        <h3><span class="ico">💧</span>每小时健康提醒</h3>
+        <h3>每小时健康提醒</h3>
         <div class="media">
-          <div class="bubble" style="position:static; margin-bottom:10px">记得补充水分呀，你健健康康的，好好才能一直赖在你桌面上 💛</div>
+          <div class="bubble" style="position:static; margin-bottom:10px">记得补充水分呀，你健健康康的，好好才能一直赖在你桌面上</div>
           <img src="assets/pose-wait.png" alt="好好举爪提醒你喝水" width="96" style="width:96px" loading="lazy">
           <div class="ground"></div>
           <div class="cap">应用内金色气泡 · 同款样式</div>
@@ -378,7 +381,7 @@ footer a{color:var(--green-dark)}
       </div>
 
       <div class="feat">
-        <h3><span class="ico">✅</span>待办循环提醒</h3>
+        <h3>待办循环提醒</h3>
         <div class="media">
           <div style="display:flex; gap:18px; align-items:flex-end">
             <div class="mock-ui">
@@ -387,17 +390,16 @@ footer a{color:var(--green-dark)}
               <div class="mock-row-line done">整理周报</div>
               <div class="mock-row-line">回复审稿意见 <span style="color:#b9b6a6">×</span></div>
             </div>
-            <div class="bubble" style="position:static; margin:0 0 24px -6px">别忘啦：回复审稿意见 🐾</div>
+            <div class="bubble" style="position:static; margin:0 0 24px -6px">别忘啦：回复审稿意见</div>
           </div>
           <div class="ground"></div>
           <div class="cap">到点弹金色气泡 · 间隔自定</div>
         </div>
-        <p>待办随手记、随手勾，数据存在本机。有没做完的事，好好会按你设的间隔
-          在头顶弹气泡喊你：「别忘啦：xxx」—— 比你自己记性强。</p>
+        <p>待办随手记、随手勾，数据存在本机。有没做完的事，好好会按你设的间隔在头顶弹气泡喊你：「别忘啦：xxx」—— 比你自己记性强。</p>
       </div>
 
       <div class="feat">
-        <h3><span class="ico">🚪</span>上下班打卡提醒</h3>
+        <h3>上下班打卡提醒</h3>
         <div class="media">
           <div style="margin-bottom:10px">
             <span class="tchip">上班 <b>09:00</b></span>
@@ -415,7 +417,7 @@ footer a{color:var(--green-dark)}
       </div>
 
       <div class="feat">
-        <h3><span class="ico">🎛️</span>一个设置页全搞定</h3>
+        <h3>一个设置页全搞定</h3>
         <div class="media">
           <div class="mock-ui" style="width:250px">
             <div class="t">设置</div>
@@ -441,11 +443,11 @@ footer a{color:var(--green-dark)}
     <h2>带一只回家</h2>
     <p class="sec-sub">下载打开即用，不需要账号，也不会弹出任何窗口。</p>
     <div class="dl-card">
-      <img class="appico" src="assets/pose-hero.png" alt="大肥猫好好 应用图标（好好坐姿）" width="192" height="208">
+      <img class="appico" src="assets/pose-hero.png" alt="大肥猫好好应用图标（好好坐姿）" width="192" height="208">
       <h3>大肥猫好好 for Mac</h3>
       <p class="ver">v1.1.0 · 120.7 MB · Apple Silicon (M 系列) · macOS 12 及以上</p>
       <a class="big-dl" href="/downloads/DaFeiMao-HaoHao-1.1.0-mac-arm64.dmg" download>
-        ⬇️ 下载 DMG 安装包
+         下载 DMG 安装包
         <span class="sys">DaFeiMao-HaoHao-1.1.0-mac-arm64.dmg</span>
       </a>
       <div class="steps">
@@ -466,8 +468,7 @@ footer a{color:var(--green-dark)}
 <footer>
   <div class="wrap">
     <div class="links"><a href="https://midodo.tech">← 返回 midodo.tech</a></div>
-    本页为测试页（已设置 noindex），部署于 midodo.tech/test，页面源码同步托管在 GitHub。
-    <br>猫咪形象「金渐层（午餐肉）」© 作者 @huanchu0213-ui（codexpet.top 图鉴）· CC BY-NC 4.0，仅限个人娱乐使用 · 页面无跟踪、无统计脚本。
+    本页为测试页（已设置 noindex），部署于 midodo.tech/test，页面源码同步托管在 GitHub · 无跟踪、无统计脚本。
   </div>
 </footer>
 
@@ -500,14 +501,14 @@ footer a{color:var(--green-dark)}
   function idle(){ setStrip(cat, 'idle', false); }
 
   var PHRASES = [
-    '喵～我在的，一直都在 🐾',
-    '喝口水吧～好好陪着你，你也要照顾好自己呀 ☕',
+    '喵～我在的，一直都在 ',
+    '喝口水吧～好好陪着你，你也要照顾好自己呀 ',
     '站起来伸个懒腰，动一动～好好也跟着伸了一个',
-    '该去趟洗手间啦，别憋着哦～好好帮你看着桌面 🐾',
-    '记得补充水分呀，你健健康康的，好好才能一直赖在你桌面上 💛',
+    '该去趟洗手间啦，别憋着哦～好好帮你看着桌面 ',
+    '记得补充水分呀，你健健康康的，好好才能一直赖在你桌面上 ',
     '放松一下眼睛和小手手～喝口水，好好在旁边给你加油',
     '叮咚——到点啦！记得下班打卡，辛苦一天啦～',
-    '别忘啦：今天也要开开心心的 ✅'
+    '别忘啦：今天也要开开心心的'
   ];
   var lastPhrase = -1;
 
