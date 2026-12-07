@@ -23,13 +23,9 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--hh-bg); color:var(--hh-ink);
-  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-family:var(--sans);
+  font-size:16px; line-height:1.75;
   -webkit-font-smoothing:antialiased;
-}
-/* 标题统一用思源黑体（Noto Sans SC，主站已自托管）加粗 */
-h1,h2,h3,.hh-profile-left .name{
-  font-family:"Noto Sans SC","Source Han Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  font-weight:700;
 }
 img{max-width:100%; height:auto}
 a{color:var(--hh-green-dark)}
@@ -54,7 +50,10 @@ h2{font-size:30px; margin:0 0 10px; letter-spacing:.5px}
   color:var(--hh-green-dark); background:var(--hh-green-soft);
   padding:5px 16px; border-radius:999px; margin-bottom:18px;
 }
-.hh-hero h1{font-size:52px; line-height:1.2; margin:0 0 16px; letter-spacing:1px}
+.hh-hero h1{
+  font-size:60px; line-height:1.22; margin:0 0 16px; letter-spacing:1px;
+  font-weight:900;
+}
 .hh-hero h1 .hl{color:var(--hh-green-dark)}
 .hh-hero .tagline{font-size:18px; color:#5d5b52; margin:0 0 20px}
 .hh-hero .tagline b{color:var(--hh-ink)}
@@ -246,7 +245,7 @@ footer a{color:var(--hh-green-dark)}
 @media (max-width:900px){
   .hh-hero{
     grid-template-columns:1fr;
-    padding:96px 0 56px;
+    padding:96px 22px 56px;
     gap:10px;
     text-align:center;
   }
@@ -255,22 +254,22 @@ footer a{color:var(--hh-green-dark)}
   .stage .cat{--w:150px}
   .stage .hint{margin-top:10px}
   .hh-hero .eyebrow{margin-bottom:14px}
-  .hh-hero h1{font-size:clamp(34px, 8.8vw, 44px); margin-bottom:12px}
+  .hh-hero h1{font-size:clamp(34px, 10vw, 42px); margin-bottom:12px}
   .hh-hero .tagline{font-size:16px; margin:0 auto 18px; max-width:34em}
   .hh-chiprow{justify-content:center; margin-bottom:0}
   .ctarow{justify-content:center; margin-top:24px}
 }
 @media (max-width:600px){
-  .hh-wrap{padding:0 18px}
+  .hh-wrap{padding:0 22px}
   section{padding:52px 0}
   h2{font-size:24px}
   .sec-sub{margin-bottom:26px}
-  .hh-hero{padding:88px 0 46px}
+  .hh-hero{padding:88px 22px 46px}
   .hh-hero .eyebrow{font-size:12px; letter-spacing:1px; padding:4px 12px}
   .hh-hero .tagline{font-size:15px}
   .hh-chip{font-size:12px; padding:4px 11px}
-  .ctarow{display:flex; justify-content:center; flex-wrap:wrap; gap:10px; margin-top:24px}
-  .cta-btn{height:52px; padding:0 22px; font-size:15px; gap:7px}
+  .ctarow{display:grid; grid-template-columns:1fr; gap:10px; margin-top:24px}
+  .cta-btn{width:100%; height:52px; padding:0 22px; font-size:15px; gap:7px}
   .dl-meta{font-size:12.5px}
   .stage .cat{--w:138px}
   .hh-profile-card{padding:24px 18px; gap:24px}
@@ -322,7 +321,7 @@ footer a{color:var(--hh-green-dark)}
   <!-- HERO -->
   <div class="hh-wrap hh-hero">
     <div>
-      <span class="eyebrow">macOS 桌面宠物 · 基于 Petex 深度定制</span>
+      <span class="eyebrow">macOS 桌面宠物</span>
       <h1>大肥猫<span class="hl">好好</span><br>住进了你的菜单栏</h1>
       <p class="tagline">一只<b>圆脸绿眼的卡通金渐层</b>：陪你上班，每小时提醒你喝水，
         到点催你<b>下班打卡</b>，待办事项它帮你记着、到点喊你。数据全在本地，下载即用。</p>
@@ -498,7 +497,7 @@ footer a{color:var(--hh-green-dark)}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="m6.5 9.5 5.5 5.5 5.5-5.5"/><path d="M4.5 20h15"/></svg>
         <span>下载 DMG 安装包</span>
       </a>
-      <p class="dl-file">DaFeiMao-HaoHao-1.1.0-AppleSilicon.dmg · 120.7 MB</p>
+      <p class="dl-file">DaFeiMao-HaoHao-1.1.0-AppleSilicon.dmg · 119.9 MB</p>
       <div class="steps">
         <div class="st"><b>1 · 打开安装包</b><span>双击下载好的 DMG，把「大肥猫好好」拖进「应用程序」。</span></div>
         <div class="st"><b>2 · 首次打开</b><span>如提示无法验证开发者：在应用图标上<b>右键 → 打开</b>，再点「打开」即可。</span></div>
@@ -506,7 +505,7 @@ footer a{color:var(--hh-green-dark)}
       </div>
       <details class="sharing">
         <summary>校验文件完整性（SHA256）</summary>
-        <code>e5ef191d7c58521c6354ebc337448418f70b925245f688bf50e85f67e3d9a9e6</code>
+        <code>dc5c4cac78c951554dd5e159e01793f564da4f0ab60e0f2df9a7539a472f7f06</code>
       </details>
       <p class="dl-note">仅支持 Apple Silicon；Intel 版本如有需要可以再打包。卸载即退出应用并删除「应用程序」里的图标，不留后台。</p>
     </div>
