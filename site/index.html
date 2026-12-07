@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#fbfbf9">
 <meta name="color-scheme" content="only light">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23fafaf7'/><path d='M50 50 C 38 30, 20 30, 20 50 C 20 70, 38 70, 50 50 C 62 30, 80 30, 80 50 C 80 70, 62 70, 50 50 Z' fill='none' stroke='%237aa800' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/></svg>">
-<link rel="stylesheet" href="/assets/style.css?v=49">
+<link rel="stylesheet" href="/assets/style.css?v=48">
 <link rel="stylesheet" href="/assets/anim.css?v=4">
 <link rel="stylesheet" href="/assets/blog.css?v=40">
 <style>
@@ -23,7 +23,8 @@
 html{scroll-behavior:smooth}
 body{
   margin:0; background:var(--hh-bg); color:var(--hh-ink);
-  font:16px/1.75 -apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  font-family:var(--sans);
+  font-size:16px; line-height:1.75;
   -webkit-font-smoothing:antialiased;
 }
 img{max-width:100%; height:auto}
@@ -49,7 +50,10 @@ h2{font-size:30px; margin:0 0 10px; letter-spacing:.5px}
   color:var(--hh-green-dark); background:var(--hh-green-soft);
   padding:5px 16px; border-radius:999px; margin-bottom:18px;
 }
-.hh-hero h1{font-size:52px; line-height:1.2; margin:0 0 16px; letter-spacing:1px}
+.hh-hero h1{
+  font-size:60px; line-height:1.22; margin:0 0 16px; letter-spacing:1px;
+  font-weight:900; font-family:var(--sans);
+}
 .hero h1 .hl{color:var(--hh-green-dark)}
 .hh-hero .tagline{font-size:18px; color:#5d5b52; margin:0 0 20px}
 .hero .tagline b{color:var(--hh-ink)}
@@ -149,6 +153,8 @@ h2{font-size:30px; margin:0 0 10px; letter-spacing:.5px}
 .poses img{width:86px}
 .poses figcaption{font-size:13px; color:var(--hh-muted); margin-top:6px}
 @media (max-width:820px){
+  .hh-hero{grid-template-columns:1fr; padding-top:96px}
+  .hh-hero h1{font-size:42px}
   .hh-profile-card{grid-template-columns:1fr}
   .tr-list{grid-template-columns:1fr 1fr}
   .poses{gap:20px}
